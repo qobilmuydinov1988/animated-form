@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+	 <style>
+	 	*{
+	 		box-sizing: border-box;
+	 		font-family:'Montserrat', sans-serif;
+	 	}
+	 	body{
+
+	 		display: flex;
+	 		justify-content: center;
+	 		align-items: center;
+	 		height: 100vh;
+	 		background-color: rgb(190,200, 250);
+	 		background: linear-gradient(to right, #f4f4f4, #9aa9fe)
+
+	 	}
+	 	.container{
+	 		
+	 		overflow: hidden;
+	 		position: relative;
+	 		width: 780px;
+	 		box-shadow: 0 0 10px 5px rgba(30,30,30, 0.4);
+	 		background-color: #fff;
+	 		height: 480px;
+	 		border-radius: 30px;
+
+	 	}
+	 	.form-container{
+	 		transition: all 0.5s;
+	 		height: 100%;
+	 		position: absolute;
+	 		top: 0;
+	 		left: 0;
+	 		width: 50%;
+
+	 	}
+	 	form{
+	 		padding: 10px 35px;
+	 		background-color: #fff;
+	 		
+	 		display: flex;
+	 		justify-content: center;
+	 		align-items: center;
+	 		flex-direction: column;
+	 		height: 100%;
+
+	 	}
+	 	form h3{
+	 		font-size: 25px;
+	 	}
+	 	form input{
+	 		font-size: 14px;
+	 		padding: 14px 14px;
+	 		width: 100%;
+	 		margin: 7px;
+	 		border-radius: 7px;
+	 		border:none;
+	 		background-color: #eee;
+	 		outline: none;
+	 	} 
+	 	.forget{
+	 		text-decoration: none;
+	 		display: block;
+	 		margin-top: 20px;
+	 		margin-bottom: 20px;
+	 		color: rgb(30,30,30,0.7);
+	 		letter-spacing: 0.8px;
+
+	 	}
+	 	.container button{
+	 		cursor: pointer;
+	 		padding: 10px 40px;
+	 		color: white;
+	 		border-radius:7px;
+	 		background-color: #5e10dd; 
+	 		border: none;
+	 		text-transform: uppercase;
+	 		letter-spacing: 0.8px;
+	 		font-weight: 600;
+	 		font-size: 12px;
+	 		margin-top: 7px;
+	 		margin-bottom: 30px;
+
+
+
+	 	} 
+	 	.sign-in{
+	 		z-index: 5;
+	 	
+	 	}
+	 	.sign-up{
+	 		z-index: 1;
+	 		opacity: 0;
+	 	}
+	 	
+	 .social-box a{
+	 	display: inline-flex;
+	 	justify-content: center;
+	 	align-items: center;
+
+	 		text-decoration: none;
+	 		height: 30px;
+	 		width: 30px;
+	 		background-color: #fff;
+	 		margin: 5px;
+	 		border-radius: 5px;
+	 		border: 1px solid #aaa;
+
+	 	}
+	 	.social-box a:hover{
+	 		border: 1px solid #fff;
+	 		background-color: #404040;
+	 		color: white;
+	 	}
+	 	.toggle-container{
+
+	 		transition: all 0.5s;
+	 		overflow: hidden;
+	 		width:50%;
+	 		position: absolute;
+	 		left: 50%;
+	 		top: 0;
+	 		height: 100%;
+	 		z-index: 1000;
+	 		
+	 		
+	 		border-radius:  130px 0 0 100px;
+	 	}
+	 	.toggle{
+
+	 		transition: all 0.5s;
+	 		position: absolute;
+	 		
+	 		height: 100%;
+	 		
+	 		background-color: #8e25dd;
+	 		left: -100%;
+	 		width: 200%;
+	 		z-index: 1000;
+
+
+	 	}
+	 	.panel-left, .panel-right{
+	 		z-index: 1;
+	 		transition: all 0.5s;
+	 		
+	 		position: absolute;
+	 		width: 50%;
+	 		height: 100%;
+	 		color: white;
+	 		
+	 		
+	 		;
+	 		position: absolute;
+	 		text-align: center;
+
+	 		
+	 	}
+	 	.panel-left{
+	 		transform: translateX(100%);
+	 		
+	 		display: flex;
+	 		justify-content: center;
+	 		align-items: center;
+	 		flex-direction: column;
+	 		
+	 	}
+	 	.panel-right{
+	 		top: 0;
+	 		
+	 		display: flex;
+	 		justify-content: center;
+	 		align-items: center;
+	 		flex-direction: column;
+
+	 		transform: translateX(-100%);
+	 		
+	 	}
+	 	button.hidden{
+	 		border: 1px solid white;
+	 		background-color: transparent;
+	 	}
+
+	 	.container.active .sign-in{
+	 		transform: translateX(100%);
+	 		opacity: 0;
+	 		z-index: 1;
+	 	}
+	 	.container.active .sign-up{
+	 		transform: translateX(100%);
+	 		opacity: 1;
+	 		z-index: 5;
+	 		animation: move 0.5s ease-in-out ;
+	 	}
+
+	 	@keyframes move {
+		0%, 49%{
+			opacity: 0;
+			z-index: 1;
+		}	 		
+		50%, 100%{
+			opacity: 1;
+			z-index: 5;
+		}
+	 	}
+	 	.container.active .panel-left{
+	 		transform: translateX(200%);
+	 	}
+	 	.container.active .panel-right{
+	 		transform: translateX(0);
+	 	}
+	 	.container.active .toggle-container{
+	 		transform: translateX(-100%);
+	 		border-radius: 0 130px 100px 0;
+	 	}
+
+	 	.container.active .toggle{
+	 		transform: translateX(50%);
+	 	}
+
+
+
+	 </style>
+</head>
+<body>
+<div class="container">
+	<div class="form-container sign-in">
+		<form action="">
+			<h3>Sign In</h3>
+			<input type="text">
+			<input type="password">
+			<a href="#" class="forget">Forget Your Password?</a>
+			<button id="submit" type="submit">sign-In</button>
+			<div class="social-box">
+				<a href="#"><i class="fa-brands fa-google"></i></a>
+				<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+				<a href="#"><i class="fa-brands fa-github"></i></a>
+				<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+			</div>
+		</form>
+	</div>
+	<div class="form-container sign-up">
+		<form action="">
+			<h3>Create account</h3>
+			<input type="text" placeholder="User name...">
+			<input type="email" placeholder="Email...">
+			<input type="password" placeholder="Password...">
+			<button class="submit" type="submit">Sign Up</button>
+			<div class="social-box">
+				<a href="#"><i class="fa-brands fa-google"></i></a>
+				<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+				<a href="#"><i class="fa-brands fa-github"></i></a>
+				<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+			</div>
+		</form>
+	</div>
+	<div class="toggle-container">
+			<div class="toggle">
+				<div class="panel-left">
+					<h1>Hello, Friend!</h1>
+					<p>Register with your personal details to use all of site features</p>
+					<button class="hidden" id="signUp">Sign Up</button>
+				</div>
+				<div class="panel-right">
+					<h1>Welcome Back!</h1>
+					<p>Enter your personal details to use all of site features</p>
+					<button class="hidden" id="signIn">Sign In</button>
+				</div>
+			</div>
+		</div>	
+		<script>
+			let container=document.querySelector('.container')
+			let signUpBtn=document.getElementById('signUp');
+			let signInBtn=document.getElementById('signIn');
+			let toggle=document.querySelector('.toggle');
+			let formSignIn=document.querySelector('.sign-in');
+			let formSignUp=document.querySelector('.sign-up');
+			signUpBtn.addEventListener('click', function(){
+				container.classList.add('active')
+
+			})
+			signInBtn.addEventListener('click', function(){
+				container.classList.remove('active')
+
+			})
+
+
+		
+		</script>
+</div>
+</body>
+</html>
